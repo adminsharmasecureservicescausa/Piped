@@ -15,11 +15,13 @@
         "livestreams": "ライブ配信",
         "bookmarks": "ブックマーク",
         "channel_groups": "グループ",
-        "dearrow": "DeArrow"
+        "dearrow": "DeArrow",
+        "albums": "アルバム",
+        "custom_instances": "独自インスタンス"
     },
     "player": {
         "watch_on": "{0}で視聴",
-        "failed": "失敗。エラーコード {0} 。詳細はログに記録"
+        "failed": "失敗。エラーコード {0} 。詳細はログを参照。"
     },
     "actions": {
         "subscribe": "チャンネル登録",
@@ -48,7 +50,7 @@
         "audio_only": "音声のみのモード",
         "default_quality": "標準の画質",
         "buffering_goal": "バッファリング目標値 (秒)",
-        "country_selection": "国",
+        "country_selection": "国/地域",
         "default_homepage": "ホームに表示するページ",
         "show_comments": "コメントを表示",
         "minimize_description_default": "最初から説明を最小化",
@@ -68,7 +70,7 @@
         "minimize_description": "説明を最小化",
         "show_description": "説明を表示",
         "minimize_recommendations": "おすすめを最小化",
-        "show_recommendations": "おすすめを見る",
+        "show_recommendations": "おすすめを表示",
         "disable_lbry": "ストリーミングのLBRYを無効化",
         "enable_lbry_proxy": "LBRYにプロキシを使用",
         "view_ssl_score": "SSLの評価を表示",
@@ -86,7 +88,7 @@
         "delete_playlist_video_confirm": "再生リストからこの動画を削除しますか？",
         "delete_playlist": "再生リストを削除",
         "please_select_playlist": "再生リストを選択してください",
-        "show_markers": "プレイヤーに目印の区切りを表示",
+        "show_markers": "時間バーに目印の区切りを表示",
         "select_playlist": "再生リストを選択",
         "delete_playlist_confirm": "再生リストを削除しますか？",
         "delete_account": "アカウントを削除",
@@ -112,7 +114,7 @@
         "restore_preferences": "設定を復元",
         "back_to_home": "ホームに戻る",
         "copy_link": "リンクコピー",
-        "time_code": "開始時間 (秒)",
+        "time_code": "開始時間 (秒 か HH:MM:SS)",
         "documentation": "説明書",
         "reset_preferences": "設定を初期化",
         "confirm_reset_preferences": "設定をリセットしますか？",
@@ -150,11 +152,31 @@
         "instance_privacy_policy": "個人情報保護方針",
         "add_to_group": "グループに追加",
         "instances_not_shown": "現在利用できない公開インスタンスはここに表示されません。",
-        "concurrent_prefetch_limit": "同時に先読みするストリーム数上限"
+        "concurrent_prefetch_limit": "同時に先読みするストリーム数上限",
+        "add": "追加",
+        "invalid_url": "無効なURLです！",
+        "customize": "追加",
+        "delete_group_confirm": "このグループを削除しますか？",
+        "creator_replied": "投稿者が返信",
+        "creator_liked": "投稿者が高評価",
+        "invalid_input": "入力が無効です",
+        "playback_speed": "再生速度",
+        "prefer_hls": "DASHよりHLSを優先",
+        "file_format": "ファイル形式",
+        "export_history": "履歴をエクスポート",
+        "import_history": "履歴をインポート",
+        "override": "上書き",
+        "import": "インポート",
+        "export": "エクスポート",
+        "never": "なし",
+        "always": "常に",
+        "playlists_only": "再生リストのみ",
+        "mark_as_watched": "視聴済みにする",
+        "mark_as_unwatched": "未視聴にする"
     },
     "comment": {
         "pinned_by": "{author} によって固定",
-        "loading": "コメントを読み込み中...",
+        "loading": "コメントを読み込み中…",
         "user_disabled": "コメントは設定で無効になっています。",
         "disabled": "コメントは投稿者によって無効化されています。"
     },
@@ -166,7 +188,8 @@
         "registered_users": "登録利用者数",
         "version": "バージョン",
         "up_to_date": "最新？",
-        "uptime_30d": "稼働率(30日)"
+        "uptime_30d": "稼働率(30日)",
+        "api_url": "API の URL"
     },
     "login": {
         "username": "ユーザー名",
@@ -215,7 +238,12 @@
         "hours": "{amount}時間",
         "months": "{amount}月",
         "login_note": "このインスタンス用に作成したアカウントにログインできます。",
-        "register_note": "この Piped インスタンス用にアカウントを作成します。登録チャンネルと再生リストを同期するために、それらの情報をサーバー内に保存します。アカウントなしでもすべての機能を使用できますが、その場合、すべてのデータは端末内のブラウザーのキャッシュとして保存されます。ユーザー名にメールアドレスを使用しないでください。他のサービスで使っていない安全なパスワードを登録してください。"
+        "register_note": "この Piped インスタンス用にアカウントを作成します。登録チャンネルと再生リストを同期するために、それらの情報をサーバー内に保存します。アカウントなしでもすべての機能を使用できますが、その場合、すべてのデータは端末内のブラウザーのキャッシュとして保存されます。ユーザー名にメールアドレスを使用しないでください。他のサービスで使っていない安全なパスワードを登録してください。",
+        "found_n_items": "{0} 項目あります",
+        "error": "エラー",
+        "success": "成功",
+        "skipped": "飛ばされた",
+        "selected_subscriptions": "読み込まれた登録チャンネル"
     },
     "subscriptions": {
         "subscribed_channels_count": "チャンネル登録: {0}"
