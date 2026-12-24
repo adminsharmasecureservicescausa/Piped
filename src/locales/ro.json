@@ -4,7 +4,7 @@
         "store_search_history": "Rețineți istoricul de căutări",
         "with_timecode": "Distribuiți cu timpul de cod",
         "piped_link": "Link Piped",
-        "time_code": "Cod de timp (secunde)",
+        "time_code": "Cod de timp (secunde sau HH:MM:SS)",
         "show_chapters": "Capitole",
         "search": "Căutare (Ctrl+K)",
         "logout": "Deconectați-vă de pe acest dispozitiv",
@@ -27,12 +27,12 @@
         "skip_self_promo": "Omitere promoție neplătită/autopromovare",
         "skip_non_music": "Omitere muzică: Secțiune non-muzicală",
         "skip_highlight": "Omitere evidențiere",
-        "show_markers": "Se afișează marcatori în player",
+        "show_markers": "Se afișează marcatori în bara de progres",
         "dark": "Întunecat",
         "auto": "Auto",
         "audio_only": "Doar audio",
         "default_quality": "Calitate implicită",
-        "country_selection": "Țară",
+        "country_selection": "Țară/Regiune",
         "default_homepage": "Pagina principală implicită",
         "minimize_comments_default": "Minimizați comentariile în mod implicit",
         "minimize_description_default": "Minimizați descrierea în mod implicit",
@@ -46,7 +46,7 @@
         "enable_lbry_proxy": "Activați proxy pentru LBRY",
         "view_ssl_score": "Vedeți scorul SSL",
         "filter": "Filtru",
-        "loading": "Se încarcă...",
+        "loading": "Se încarcă…",
         "clear_history": "Ștergeți istoricul",
         "hide_replies": "Ascundeți răspunsurile",
         "load_more_replies": "Mai multe răspunsuri",
@@ -114,7 +114,7 @@
         "create_group": "Creați un grup",
         "auto_display_captions": "Afișare automată subtitrări",
         "playlist_name": "Numele playlist-ului",
-        "okay": "OK",
+        "okay": "Ok",
         "playlist_description": "Descrierea playlist-ului",
         "edit_playlist": "Editează playlist-ul",
         "cancel": "Anulare",
@@ -128,7 +128,32 @@
         "download_frame": "Descarcă cadrul",
         "generate_qrcode": "Generează un cod QR",
         "instance_privacy_policy": "Politica de confidențialitate",
-        "instances_not_shown": "Instanțele publice care nu sunt afișate aici nu sunt disponibile în prezent."
+        "instances_not_shown": "Instanțele publice care nu sunt afișate aici nu sunt disponibile în prezent.",
+        "customize": "Customizează",
+        "invalid_url": "URL nevalid!",
+        "add": "Adăugați",
+        "delete_group_confirm": "Să șterg acest grup?",
+        "invalid_input": "Intrare invalidă",
+        "prefer_hls": "Prefer HLS în loc de DASH",
+        "creator_replied": "Creator a răspuns",
+        "creator_liked": "Creatorul a apreciat",
+        "playback_speed": "Viteză de redare",
+        "export_history": "Istoric Export",
+        "import_history": "Istoric Import",
+        "file_format": "Format fișier",
+        "override": "Suprascrie",
+        "import": "Import",
+        "export": "Export",
+        "never": "Niciodatǎ",
+        "playlists_only": "doar Playlist",
+        "always": "Întotdeauna",
+        "show_password": "Aratǎ Parola",
+        "hide_password": "Ascunde Parola",
+        "rss_feed": "Flux RSS",
+        "playlist_rss_feed": "Flux RSS Playlist",
+        "clear": "Șterge",
+        "mark_as_watched": "Marcheazǎ ca vizionat",
+        "mark_as_unwatched": "Marcheazǎ ca nevizionat"
     },
     "preferences": {
         "ssl_score": "Scor SSL",
@@ -138,13 +163,14 @@
         "instance_locations": "Locațiile instanței",
         "has_cdn": "Are CDN?",
         "registered_users": "Utilizatori înregistrați",
-        "uptime_30d": "Timp de funcționare (30 zile)"
+        "uptime_30d": "Timp de funcționare (30 zile)",
+        "api_url": "URL-ul API"
     },
     "comment": {
         "user_disabled": "Comentariile sunt dezactivate în setări.",
         "pinned_by": "Fixat de {author}",
         "disabled": "Comentariile sunt dezactivate de către autor.",
-        "loading": "Se încarcă comentariile..."
+        "loading": "Se încarcă comentariile…"
     },
     "video": {
         "views": "{views} vizionări",
@@ -191,9 +217,14 @@
         "days": "{amount} zi(le)",
         "hours": "{amount} oră(e)",
         "login_note": "Conectați-vă cu un cont creat în această instanță.",
-        "months": "{amount} lună(luni)",
-        "weeks": "{amount} săptămână(e)",
-        "register_note": "Înregistrați un cont pentru această instanță Piped. Acest lucru vă va permite să vă sincronizați abonamentele și listele de redare cu contul dvs., astfel încât acestea să fie stocate pe partea serverului. Puteți utiliza toate funcțiile fără un cont, dar toate datele vor fi stocate în memoria cache locală a browserului dvs. Vă rugăm să vă asigurați că NU folosiți o adresă de e-mail ca nume de utilizator și alegeți o parolă sigură pe care nu o folosiți în altă parte."
+        "months": "{amount} lună(i)",
+        "weeks": "{amount} săptămână(i)",
+        "register_note": "Înregistrați un cont pentru această instanță Piped. Acest lucru vă va permite să vă sincronizați abonamentele și listele de redare cu contul dvs., astfel încât acestea să fie stocate pe partea serverului. Puteți utiliza toate funcțiile fără un cont, dar toate datele vor fi stocate în memoria cache locală a browserului dvs. Vă rugăm să vă asigurați că NU folosiți o adresă de e-mail ca nume de utilizator și alegeți o parolă sigură pe care nu o folosiți în altă parte.",
+        "selected_subscriptions": "Subscribții selectate",
+        "skipped": "Sǎrite",
+        "error": "Eroare",
+        "success": "Succes",
+        "found_n_items": "{0} articole gǎsite"
     },
     "subscriptions": {
         "subscribed_channels_count": "Abonat la: {0}"
@@ -214,10 +245,12 @@
         "player": "Player-ul",
         "bookmarks": "Marcaje",
         "channel_groups": "Grupuri de canale",
-        "dearrow": "DeArrow"
+        "dearrow": "DeArrow",
+        "custom_instances": "Instanțe customizate",
+        "albums": "Albume"
     },
     "player": {
         "watch_on": "Vezi pe {0}",
-        "failed": "A eșuat cu codul de eroare {0}, consultați jurnalele pentru mai multe informații"
+        "failed": "A eșuat cu codul de eroare {0}. Consultați jurnalele pentru mai multe informații."
     }
 }

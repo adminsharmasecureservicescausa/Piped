@@ -15,7 +15,9 @@
         "channels": "Canais",
         "bookmarks": "Marcadores",
         "channel_groups": "Grupos de canais",
-        "dearrow": "DeArrow"
+        "dearrow": "DeArrow",
+        "albums": "Álbuns",
+        "custom_instances": "Instâncias personalizadas"
     },
     "actions": {
         "sort_by": "Ordenar por:",
@@ -25,7 +27,7 @@
         "back": "Recuar",
         "uses_api_from": "Utiliza a \"API\" de ",
         "enable_sponsorblock": "Ativar \"SponsorBlock\"",
-        "skip_intro": "Ignorar intermissão/animação de introdução",
+        "skip_intro": "Ignorar intromissão/animação de introdução",
         "skip_outro": "Ignorar cartões finais/créditos",
         "skip_preview": "Ignorar pré-visualização/recapitulação",
         "auto": "Automático",
@@ -33,7 +35,7 @@
         "autoplay_video": "Reproduzir vídeos automaticamente",
         "audio_only": "Apenas áudio",
         "default_quality": "Qualidade padrão",
-        "country_selection": "País",
+        "country_selection": "País/Região",
         "default_homepage": "Página inicial padrão",
         "show_comments": "Mostrar comentários",
         "minimize_description_default": "Por definição, minimizar descrição",
@@ -45,7 +47,7 @@
         "import_from_json": "Importar de JSON",
         "export_to_json": "Exportar para JSON",
         "loop_this_video": "Repetir este vídeo",
-        "auto_play_next_video": "Reproduzir vídeo seguinte automaticamente",
+        "auto_play_next_video": "Reproduzir seguinte automaticamente",
         "donations": "Doações para o desenvolvimento",
         "minimize_description": "Minimizar descrição",
         "show_description": "Mostrar descrição",
@@ -55,7 +57,7 @@
         "view_ssl_score": "Ver avaliação SSL",
         "search": "Pesquisa (Ctrl+K)",
         "filter": "Filtrar",
-        "loading": "A carregar...",
+        "loading": "A carregar…",
         "clear_history": "Limpar histórico",
         "subscribe": "Subscrever",
         "unsubscribe": "Anular subscrição",
@@ -86,7 +88,7 @@
         "create_playlist": "Criar lista de reprodução",
         "clone_playlist_success": "Clonada com sucesso!",
         "clone_playlist": "Clonar lista de reprodução",
-        "show_markers": "Mostrar marcas no reprodutor",
+        "show_markers": "Mostrar marcadores na barra de progresso",
         "delete_account": "Eliminar conta",
         "logout": "Terminar sessão neste dispositivo",
         "minimize_recommendations_default": "Por definição, minimizar recomendações",
@@ -111,7 +113,7 @@
         "minimize_comments": "Minimizar comentários",
         "back_to_home": "Voltar ao início",
         "copy_link": "Copiar ligação",
-        "time_code": "Código de tempo (em segundos)",
+        "time_code": "Código de tempo (em segundos ou HH:MM:SS)",
         "minimize_comments_default": "Por definição, minimizar comentários",
         "share": "Partilhar",
         "with_timecode": "Partilhar com código de tempo",
@@ -130,7 +132,7 @@
         "autoplay_next_countdown": "Contagem decrescente até ao próximo vídeo (em segundos)",
         "create_group": "Criar grupo",
         "group_name": "Nome do grupo",
-        "auto_display_captions": "Mostrar legendas",
+        "auto_display_captions": "Mostrar legendas automaticamente",
         "playlist_description": "Descrição da lista de reprodução",
         "okay": "Ok",
         "cancel": "Cancelar",
@@ -146,7 +148,32 @@
         "instance_privacy_policy": "Política de privacidade",
         "add_to_group": "Adicionar ao grupo",
         "instances_not_shown": "As instâncias públicas que, atualmente, estejam indisponíveis, não serão mostradas aqui.",
-        "concurrent_prefetch_limit": "Limite de pré-busca de fluxo simultâneo"
+        "concurrent_prefetch_limit": "Limite de obtenção para fluxos simultâneos",
+        "customize": "Personalizar",
+        "invalid_url": "URL inválido!",
+        "add": "Adicionar",
+        "delete_group_confirm": "Eliminar este grupo?",
+        "creator_replied": "O criador respondeu",
+        "creator_liked": "O criador gostou",
+        "invalid_input": "Entrada inválida",
+        "playback_speed": "Velocidade de reprodução",
+        "prefer_hls": "Preferir HLS a DASH",
+        "never": "Nunca",
+        "export_history": "Exportar histórico",
+        "import_history": "Importar histórico",
+        "file_format": "Formato do ficheiro",
+        "override": "Sobrepor",
+        "import": "Importar",
+        "export": "Exportar",
+        "playlists_only": "Apenas listas de reprodução",
+        "always": "Sempre",
+        "mark_as_watched": "Marcar como visto",
+        "mark_as_unwatched": "Marcar como Não visto",
+        "clear": "Limpar",
+        "show_password": "Mostrar palavra-passe",
+        "hide_password": "Ocultar palavra-passe",
+        "rss_feed": "Fonte RSS",
+        "playlist_rss_feed": "RSS da lista de reprodução"
     },
     "preferences": {
         "instance_name": "Nome da instância",
@@ -156,7 +183,8 @@
         "version": "Versão",
         "registered_users": "Utilizadores registados",
         "up_to_date": "Atualizada?",
-        "uptime_30d": "Tempo de atividade (30d)"
+        "uptime_30d": "Tempo de atividade (30d)",
+        "api_url": "URL da API"
     },
     "login": {
         "password": "Palavra-passe",
@@ -194,12 +222,12 @@
     },
     "player": {
         "watch_on": "Ver em {0}",
-        "failed": "Falha com o código de erro {0}, ver registos para mais informações"
+        "failed": "Falha com o código de erro {0}. Consulte os registos para mais informações."
     },
     "comment": {
         "pinned_by": "Afixado por {author}",
         "disabled": "O dono do canal desativou os comentários.",
-        "loading": "A carregar comentários...",
+        "loading": "A carregar comentários…",
         "user_disabled": "Os comentários estão desativados nas definições."
     },
     "subscriptions": {
@@ -218,6 +246,11 @@
         "weeks": "{amount} semana(s)",
         "months": "{amount} mês(es)",
         "login_note": "Inicie sessão com uma conta criada nesta instância.",
-        "register_note": "Registe uma conta para esta instância Piped. Isso permitirá que sincronize as subscrições e listas de reprodução com a sua conta, para que elas sejam armazenadas nomo servidor. Pode usar todas as funções sem uma conta, mas todos os dados serão armazenados na cache do navegador. Certifique-se de que NÃO utiliza um endereço de e-mail como nome de utilizador e escolha uma palavra-passe segura."
+        "register_note": "Registe uma conta para esta instância Piped. Isso permitirá que sincronize as subscrições e listas de reprodução com a sua conta, para que elas sejam armazenadas nomo servidor. Pode usar todas as funções sem uma conta, mas todos os dados serão armazenados na cache do navegador. Certifique-se de que NÃO utiliza um endereço de e-mail como nome de utilizador e escolha uma palavra-passe segura.",
+        "selected_subscriptions": "Subscrições selecionadas",
+        "found_n_items": "Encontrados {0} itens",
+        "success": "Sucesso",
+        "error": "Erro",
+        "skipped": "Ignorado"
     }
 }

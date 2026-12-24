@@ -1,97 +1,69 @@
 <template>
-    <div v-if="showVideo" class="flex flex-col flex-justify-between">
+    <div v-if="showVideo" class="flex flex-col justify-between">
         <router-link
-            class="inline-block w-full focus:underline hover:underline"
+            class="inline-block w-full hover:text-red-500 focus:text-red-500 dark:hover:text-red-400 dark:focus:text-red-400"
             :to="{
                 path: '/watch',
                 query: {
                     v: item.url.substr(-11),
                     ...(playlistId && { list: playlistId }),
                     ...(index >= 0 && { index: index + 1 }),
+                    ...(preferListen && { listen: 1 }),
                 },
             }"
         >
-            <div class="w-full">
-                <img
-                    loading="lazy"
-                    class="aspect-video w-full object-contain"
-                    :src="thumbnail"
-                    :alt="title"
-                    :class="{ 'shorts-img': item.isShort, 'opacity-75': item.watched }"
-                />
-                <!-- progress bar -->
-                <div class="relative h-1 w-full">
-                    <div
-                        v-if="item.watched && item.duration > 0"
-                        class="absolute bottom-0 left-0 h-1 bg-red-600"
-                        :style="{ width: `clamp(0%, ${(item.currentTime / item.duration) * 100}%, 100%` }"
-                    />
-                </div>
-            </div>
-
-            <div class="relative text-sm">
-                <span
-                    v-if="item.duration > 0"
-                    class="thumbnail-overlay thumbnail-right"
-                    v-text="timeFormat(item.duration)"
-                />
-                <!-- shorts thumbnail -->
-                <span v-if="item.isShort" v-t="'video.shorts'" class="thumbnail-overlay thumbnail-left" />
-                <span
-                    v-else-if="item.duration >= 0"
-                    class="thumbnail-overlay thumbnail-right"
-                    v-text="timeFormat(item.duration)"
-                />
-                <i18n-t v-else keypath="video.live" class="thumbnail-overlay thumbnail-right !bg-red-600" tag="div">
-                    <font-awesome-icon class="w-3" :icon="['fas', 'broadcast-tower']" />
-                </i18n-t>
-                <span v-if="item.watched" v-t="'video.watched'" class="thumbnail-overlay bottom-5px left-5px" />
-            </div>
+            <VideoThumbnail :item="item" />
 
             <div>
                 <p
-                    style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical"
-                    class="link flex overflow-hidden pt-2 font-bold"
+                    class="line-clamp-2 pt-2 leading-tight font-bold hover:text-red-500 focus:text-red-500 dark:hover:text-red-400 dark:focus:text-red-400"
                     :title="title"
                     v-text="title"
                 />
             </div>
         </router-link>
 
-        <div class="flex">
+        <div class="flex items-start pt-1">
             <router-link :to="item.uploaderUrl">
                 <img
                     v-if="item.uploaderAvatar"
                     loading="lazy"
                     :src="item.uploaderAvatar"
-                    class="mr-0.5 mt-0.5 h-32px w-32px rounded-full"
+                    class="mt-0.5 mr-0.5 size-8 shrink-0 rounded-full"
                     width="68"
                     height="68"
                 />
             </router-link>
 
-            <div class="flex-1 px-2">
+            <div class="min-w-0 flex-1 px-2">
                 <router-link
                     v-if="item.uploaderUrl && item.uploaderName && !hideChannel"
-                    class="link-secondary block overflow-hidden text-sm"
+                    class="inline-flex max-w-full items-center gap-1 text-sm/tight underline decoration-dark-400 hover:text-dark-400 focus:text-dark-400 dark:text-gray-300 dark:decoration-dark-100 dark:hover:text-gray-400 dark:hover:underline dark:hover:decoration-gray-400"
                     :to="item.uploaderUrl"
                     :title="item.uploaderName"
                 >
-                    <span v-text="item.uploaderName" />
-                    <font-awesome-icon v-if="item.uploaderVerified" class="ml-1.5" icon="check" />
+                    <span class="truncate" v-text="item.uploaderName" />
+                    <i-fa6-solid-check v-if="item.uploaderVerified" class="shrink-0" />
                 </router-link>
 
-                <div v-if="item.views >= 0 || item.uploadedDate" class="mt-1 text-xs text-gray-300 font-normal">
-                    <span v-if="item.views >= 0">
-                        <font-awesome-icon icon="eye" />
-                        <span class="pl-1" v-text="`${numberFormat(item.views)} •`" />
+                <div
+                    v-if="item.views >= 0 || item.uploadedDate"
+                    class="mt-1 flex flex-wrap items-center gap-x-1 text-xs font-normal text-gray-600 dark:text-gray-400"
+                >
+                    <span v-if="item.views >= 0" class="inline-flex items-center gap-1">
+                        <i-fa6-solid-eye class="shrink-0" />
+                        <span v-text="`${numberFormat(item.views)} •`" />
                     </span>
-                    <span v-if="item.uploaded > 0" class="pl-0.5" v-text="timeAgo(item.uploaded)" />
-                    <span v-else-if="item.uploadedDate" class="pl-0.5" v-text="item.uploadedDate" />
+                    <span
+                        v-if="item.uploaded > 0"
+                        :title="new Date(item.uploaded).toLocaleString()"
+                        v-text="timeAgo(item.uploaded)"
+                    />
+                    <span v-else-if="item.uploadedDate" v-text="item.uploadedDate" />
                 </div>
             </div>
 
-            <div class="flex items-center gap-2.5">
+            <div class="ml-1 flex shrink-0 items-center gap-2.5 pt-0.5">
                 <router-link
                     :to="{
                         path: '/watch',
@@ -99,19 +71,20 @@
                             v: item.url.substr(-11),
                             ...(playlistId && { list: playlistId }),
                             ...(index >= 0 && { index: index + 1 }),
-                            listen: '1',
+                            ...(!preferListen && { listen: 1 }),
                         },
                     }"
-                    :aria-label="'Listen to ' + title"
-                    :title="'Listen to ' + title"
+                    :aria-label="preferListen ? title : 'Listen to ' + title"
+                    :title="preferListen ? title : 'Listen to ' + title"
                 >
-                    <font-awesome-icon icon="headphones" />
+                    <i-fa6-solid-tv v-if="preferListen" />
+                    <i-fa6-solid-headphones v-else />
                 </router-link>
                 <button :title="$t('actions.add_to_playlist')" @click="showPlaylistModal = !showPlaylistModal">
-                    <font-awesome-icon icon="circle-plus" />
+                    <i-fa6-solid-circle-plus />
                 </button>
                 <button :title="$t('actions.share')" @click="showShareModal = !showShareModal">
-                    <font-awesome-icon icon="share" />
+                    <i-fa6-solid-share />
                 </button>
                 <button
                     v-if="admin"
@@ -119,7 +92,18 @@
                     :title="$t('actions.remove_from_playlist')"
                     @click="showConfirmRemove = true"
                 >
-                    <font-awesome-icon icon="circle-minus" />
+                    <i-fa6-solid-circle-minus />
+                </button>
+                <button
+                    v-if="showMarkOnWatched && isFeed"
+                    ref="watchButton"
+                    @click="toggleWatched(item.url.substr(-11))"
+                >
+                    <i-fa6-solid-eye-slash
+                        v-if="item.watched && item.currentTime > item.duration * 0.9"
+                        :title="$t('actions.mark_as_unwatched')"
+                    />
+                    <i-fa6-solid-eye v-else :title="$t('actions.mark_as_watched')" />
                 </button>
                 <ConfirmModal
                     v-if="showConfirmRemove"
@@ -144,78 +128,105 @@
     </div>
 </template>
 
-<script>
+<script setup>
+import { ref, computed, onMounted } from "vue";
 import PlaylistAddModal from "./PlaylistAddModal.vue";
 import ShareModal from "./ShareModal.vue";
 import ConfirmModal from "./ConfirmModal.vue";
+import VideoThumbnail from "./VideoThumbnail.vue";
+import { numberFormat, timeAgo } from "@/composables/useFormatting.js";
+import { getPreferenceBoolean } from "@/composables/usePreferences.js";
+import { removeVideoFromPlaylist } from "@/composables/usePlaylists.js";
 
-export default {
-    components: { PlaylistAddModal, ConfirmModal, ShareModal },
-    props: {
-        item: {
-            type: Object,
-            default: () => {
-                return {};
-            },
-        },
-        isFeed: {
-            type: Boolean,
-            default: false,
-        },
-        height: { type: String, default: "118" },
-        width: { type: String, default: "210" },
-        hideChannel: { type: Boolean, default: false },
-        index: { type: Number, default: -1 },
-        playlistId: { type: String, default: null },
-        admin: { type: Boolean, default: false },
-    },
-    emits: ["remove"],
-    data() {
-        return {
-            showPlaylistModal: false,
-            showShareModal: false,
-            showVideo: true,
-            showConfirmRemove: false,
-        };
-    },
-    computed: {
-        title() {
-            return this.item.dearrow?.titles[0]?.title ?? this.item.title;
-        },
-        thumbnail() {
-            return this.item.dearrow?.thumbnails[0]?.thumbnail ?? this.item.thumbnail;
+const props = defineProps({
+    item: {
+        type: Object,
+        default: () => {
+            return {};
         },
     },
-    mounted() {
-        this.shouldShowVideo();
+    isFeed: {
+        type: Boolean,
+        default: false,
     },
-    methods: {
-        removeVideo() {
-            this.$refs.removeButton.disabled = true;
-            this.removeVideoFromPlaylist(this.playlistId, this.index).then(json => {
-                if (json.error) alert(json.error);
-                else this.$emit("remove");
-            });
-        },
-        shouldShowVideo() {
-            if (!this.isFeed || !this.getPreferenceBoolean("hideWatched", false)) return;
+    height: { type: String, default: "118" },
+    width: { type: String, default: "210" },
+    hideChannel: { type: Boolean, default: false },
+    index: { type: Number, default: -1 },
+    playlistId: { type: String, default: null },
+    preferListen: { type: Boolean, default: false },
+    admin: { type: Boolean, default: false },
+});
 
-            const objectStore = window.db.transaction("watch_history", "readonly").objectStore("watch_history");
-            const request = objectStore.get(this.item.url.substr(-11));
-            request.onsuccess = event => {
-                const video = event.target.result;
-                if (video && (video.currentTime ?? 0) > video.duration * 0.9) {
-                    this.showVideo = false;
-                    return;
-                }
-            };
-        },
-    },
-};
-</script>
+const emit = defineEmits(["update:watched", "remove"]);
 
-<style>
-.shorts-img {
-    @apply w-full object-contain;
+const removeButton = ref(null);
+const showPlaylistModal = ref(false);
+const showShareModal = ref(false);
+const showVideo = ref(true);
+const showConfirmRemove = ref(false);
+const showMarkOnWatched = ref(false);
+
+const title = computed(() => {
+    return props.item.dearrow?.titles[0]?.title ?? props.item.title;
+});
+
+function removeVideo() {
+    removeButton.value.disabled = true;
+    removeVideoFromPlaylist(props.playlistId, props.index).then(json => {
+        if (json.error) alert(json.error);
+        else emit("remove");
+    });
 }
-</style>
+
+function shouldShowVideo() {
+    if (!props.isFeed || !getPreferenceBoolean("hideWatched", false)) return;
+
+    const objectStore = window.db.transaction("watch_history", "readonly").objectStore("watch_history");
+    const request = objectStore.get(props.item.url.substr(-11));
+    request.onsuccess = event => {
+        const video = event.target.result;
+        if (video && (video.currentTime ?? 0) > video.duration * 0.9) {
+            showVideo.value = false;
+            return;
+        }
+    };
+}
+
+function shouldShowMarkOnWatched() {
+    showMarkOnWatched.value = getPreferenceBoolean("watchHistory", false);
+}
+
+function toggleWatched(videoId) {
+    if (window.db) {
+        var tx = window.db.transaction("watch_history", "readwrite");
+        var store = tx.objectStore("watch_history");
+        var request = store.get(videoId);
+        request.onsuccess = function (event) {
+            var video = event.target.result;
+            if (video) {
+                video.watchedAt = Date.now();
+            } else {
+                video = {
+                    videoId: videoId,
+                    title: props.item.title,
+                    duration: props.item.duration,
+                    thumbnail: props.item.thumbnail,
+                    uploaderUrl: props.item.uploaderUrl,
+                    uploaderName: props.item.uploaderName,
+                    watchedAt: Date.now(),
+                };
+            }
+            video.currentTime = props.item.currentTime < props.item.duration * 0.9 ? props.item.duration : 0;
+            store.put(video);
+            emit("update:watched", [props.item.url]);
+            shouldShowVideo();
+        };
+    }
+}
+
+onMounted(() => {
+    shouldShowVideo();
+    shouldShowMarkOnWatched();
+});
+</script>

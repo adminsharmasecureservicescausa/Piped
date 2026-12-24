@@ -13,13 +13,15 @@
         "player": "Player",
         "livestreams": "Livestreams",
         "channels": "Channels",
+        "albums": "Albums",
         "bookmarks": "Bookmarks",
         "channel_groups": "Channel groups",
-        "dearrow": "DeArrow"
+        "dearrow": "DeArrow",
+        "custom_instances": "Custom instances"
     },
     "player": {
         "watch_on": "View on {0}",
-        "failed": "Failed with error code {0}, see logs for more info"
+        "failed": "Failed with error code {0}. See logs for more info."
     },
     "actions": {
         "subscribe": "Subscribe",
@@ -45,7 +47,7 @@
         "skip_non_music": "Skip Music: Non-Music Section",
         "skip_highlight": "Skip Highlight",
         "skip_filler_tangent": "Skip Filler Tangent",
-        "show_markers": "Show Markers on Player",
+        "show_markers": "Show markers in progress bar",
         "min_segment_length": "Minimum Segment Length (in seconds)",
         "skip_segment": "Skip Segment",
         "enable_dearrow": "Enable DeArrow",
@@ -58,7 +60,7 @@
         "audio_only": "Audio Only",
         "default_quality": "Default Quality",
         "buffering_goal": "Buffering Goal (in seconds)",
-        "country_selection": "Country",
+        "country_selection": "Country/Region",
         "default_homepage": "Default Homepage",
         "minimize_comments_default": "Minimize Comments by default",
         "minimize_description_default": "Minimize Description by default",
@@ -74,8 +76,8 @@
         "import_from_json": "Import from JSON",
         "import_from_json_csv": "Import from JSON/CSV",
         "loop_this_video": "Loop this Video",
-        "auto_play_next_video": "Auto Play next Video",
-        "auto_display_captions": "Auto Display Captions",
+        "auto_play_next_video": "Autoplay next Video",
+        "auto_display_captions": "Auto-display Captions",
         "donations": "Development donations",
         "minimize_comments": "Minimize Comments",
         "show_comments": "Show Comments",
@@ -88,7 +90,8 @@
         "view_ssl_score": "View SSL Score",
         "search": "Search (Ctrl+K)",
         "filter": "Filter",
-        "loading": "Loading...",
+        "loading": "Loading…",
+        "clear": "Clear",
         "clear_history": "Clear History",
         "hide_replies": "Hide Replies",
         "load_more_replies": "Load more Replies",
@@ -99,9 +102,10 @@
         "delete_playlist": "Delete Playlist",
         "select_playlist": "Select a Playlist",
         "delete_playlist_confirm": "Delete this playlist?",
+        "delete_group_confirm": "Delete this group?",
         "please_select_playlist": "Please select a playlist",
         "delete_account": "Delete Account",
-        "logout": "Logout from this device",
+        "logout": "Log out from this device",
         "minimize_recommendations_default": "Minimize Recommendations by default",
         "minimize_chapters_default": "Minimize Chapters by default",
         "chapters_layout_mobile": "Chapters Layout On Mobile",
@@ -125,10 +129,12 @@
         "piped_link": "Piped link",
         "follow_link": "Follow link",
         "copy_link": "Copy link",
-        "time_code": "Time code (in seconds)",
+        "time_code": "Time code (in seconds or HH:MM:SS)",
         "show_chapters": "Chapters",
         "store_search_history": "Store Search History",
         "hide_watched": "Hide watched videos in the feed",
+        "mark_as_watched": "Mark as Watched",
+        "mark_as_unwatched": "Mark as Unwatched",
         "documentation": "Documentation",
         "status_page": "Status",
         "source_code": "Source code",
@@ -150,12 +156,33 @@
         "generate_qrcode": "Generate QR Code",
         "download_frame": "Download frame",
         "add_to_group": "Add to group",
-        "concurrent_prefetch_limit": "Concurrent Stream Prefetch Limit"
+        "concurrent_prefetch_limit": "Concurrent Stream Prefetch Limit",
+        "customize": "Customize",
+        "invalid_url": "Invalid URL!",
+        "add": "Add",
+        "creator_replied": "Creator replied",
+        "creator_liked": "Creator liked",
+        "playback_speed": "Playback speed",
+        "invalid_input": "Invalid input",
+        "prefer_hls": "Prefer HLS over DASH",
+        "export_history": "Export history",
+        "import_history": "Import history",
+        "file_format": "File format",
+        "override": "Override",
+        "import": "Import",
+        "export": "Export",
+        "never": "Never",
+        "playlists_only": "Playlists only",
+        "always": "Always",
+        "show_password": "Show password",
+        "hide_password": "Hide password",
+        "rss_feed": "RSS feed",
+        "playlist_rss_feed": "Playlist RSS feed"
     },
     "comment": {
         "pinned_by": "Pinned by {author}",
         "disabled": "Comments are disabled by the uploader.",
-        "loading": "Loading comments...",
+        "loading": "Loading comments…",
         "user_disabled": "Comments are disabled in the settings."
     },
     "preferences": {
@@ -166,7 +193,8 @@
         "version": "Version",
         "up_to_date": "Up to date?",
         "ssl_score": "SSL Score",
-        "uptime_30d": "Uptime (30d)"
+        "uptime_30d": "Uptime (30d)",
+        "api_url": "API URL"
     },
     "login": {
         "username": "Username",
@@ -218,6 +246,11 @@
         "weeks": "{amount} week(s)",
         "months": "{amount} month(s)",
         "register_note": "Register an account for this Piped instance. This will allow you to sync your subscriptions and playlists with your account, so they're stored on the server side. You can use all features without an account, but all data will be stored in your browser's local cache. Please make sure you do NOT use an email address as your username and choose a secure password that you do not use elsewhere.",
-        "login_note": "Log in with an account created on this instance."
+        "login_note": "Log in with an account created on this instance.",
+        "found_n_items": "Found {0} items",
+        "success": "Success",
+        "error": "Error",
+        "skipped": "Skipped",
+        "selected_subscriptions": "Selected subscriptions"
     }
 }

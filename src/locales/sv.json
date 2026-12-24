@@ -15,7 +15,9 @@
         "dearrow": "DeArrow",
         "livestreams": "Livesändningar",
         "channels": "Kanaler",
-        "channel_groups": "Kanal Grupper"
+        "channel_groups": "Kanalgrupper",
+        "albums": "Album",
+        "custom_instances": "Anpassade instanser"
     },
     "actions": {
         "subscribe": "Prenumerera",
@@ -27,7 +29,7 @@
         "dark": "Mörk",
         "export_to_json": "Exportera till JSON",
         "show_description": "Visa beskrivning",
-        "loading": "Laddar...",
+        "loading": "Laddar…",
         "unsubscribe": "Avsluta prenumeration",
         "sort_by": "Sortera efter:",
         "most_recent": "Senaste",
@@ -56,10 +58,10 @@
         "filter": "Filter",
         "hide_replies": "Dölj svar",
         "load_more_replies": "Ladda fler svar",
-        "enable_sponsorblock": "Aktivera sponsorblockering",
+        "enable_sponsorblock": "Aktivera Sponsorblock",
         "skip_preview": "Hoppa över förhandsgranskning/sammanfattning",
         "autoplay_video": "Spela upp video automatiskt",
-        "country_selection": "Land",
+        "country_selection": "Land/Område",
         "language_selection": "Språk",
         "skip_non_music": "Hoppa över musik: Icke-musikaliskt avsnitt",
         "instance_selection": "Instans",
@@ -84,11 +86,11 @@
         "create_playlist": "Skapa spellista",
         "delete_playlist": "Ta bort spellista",
         "delete_playlist_confirm": "Ta bort den här spellistan?",
-        "show_markers": "Visa markörer på spelaren",
+        "show_markers": "Visa markörer i förloppsraden",
         "delete_account": "Ta bort konto",
         "clone_playlist": "Klona spellista",
         "clone_playlist_success": "Lyckad kloning!",
-        "logout": "Logga ut från denna enheten",
+        "logout": "Logga ut från den här enheten",
         "minimize_recommendations_default": "Minimera rekommendationer som standard",
         "invalidate_session": "Logga ut alla enheter",
         "different_auth_instance": "Använd en annan instans för autentisering",
@@ -118,7 +120,7 @@
         "okay": "Okej",
         "status_page": "Status",
         "minimize_chapters_default": "Minimera kapitel som standard",
-        "time_code": "Tidsstämpel (i sekunder)",
+        "time_code": "Tidsstämpel (i sekunder eller HH:MM:SS)",
         "hide_watched": "Dölj tittade videor i flödet",
         "share": "Dela",
         "show_chapters": "Kapitel",
@@ -133,7 +135,7 @@
         "copy_link": "Kopiera länk",
         "group_name": "Gruppnamn",
         "show_search_suggestions": "Visa sökförslag",
-        "auto_display_captions": "Automatisk visning av textning",
+        "auto_display_captions": "Automatisk visning av undertexter",
         "bookmark_playlist": "Bokmärke",
         "instance_donations": "Instans donationer",
         "no_valid_playlists": "Filen innehåller inga giltiga spellistor!",
@@ -146,11 +148,36 @@
         "instance_privacy_policy": "Sekretesspolicy",
         "add_to_group": "Lägg till i grupp",
         "instances_not_shown": "Publika instanser som inte visas här är inte tillgängliga för närvarande.",
-        "concurrent_prefetch_limit": "Gräns för förhämtning av samtidig ström"
+        "concurrent_prefetch_limit": "Gräns för förhämtning av samtidig ström",
+        "creator_replied": "Skaparen svarade",
+        "creator_liked": "Skaparen gillade",
+        "playback_speed": "Uppspelningshastighet",
+        "invalid_input": "Ogiltig indata",
+        "delete_group_confirm": "Ta bort denna grupp?",
+        "customize": "Anpassa",
+        "add": "Lägg till",
+        "invalid_url": "Ogiltig URL!",
+        "prefer_hls": "Föredra HLS istället för DASH",
+        "export_history": "Exportera historik",
+        "import_history": "Importera historik",
+        "file_format": "Filformat",
+        "override": "Skriv över",
+        "import": "Importera",
+        "export": "Exportera",
+        "never": "Aldrig",
+        "playlists_only": "Bara spellista",
+        "always": "Alltid",
+        "mark_as_watched": "Markera som tittad på",
+        "mark_as_unwatched": "Markera som osedd",
+        "clear": "Rensa",
+        "show_password": "Visa lösenord",
+        "hide_password": "Dölj lösenord",
+        "rss_feed": "RSS-flöde",
+        "playlist_rss_feed": "Spellista RSS-flöde"
     },
     "player": {
         "watch_on": "Se på {0}",
-        "failed": "Misslyckades med felkod {0}, se loggar för mer information"
+        "failed": "Misslyckades med felkod {0}. Se loggar för mer information."
     },
     "preferences": {
         "instance_name": "Instansnamn",
@@ -160,7 +187,8 @@
         "registered_users": "Registrerade användare",
         "version": "Version",
         "up_to_date": "Är du uppdaterad?",
-        "uptime_30d": "Upptid (30d)"
+        "uptime_30d": "Upptid (30d)",
+        "api_url": "API URL"
     },
     "login": {
         "username": "Användarnamn",
@@ -187,7 +215,7 @@
     "comment": {
         "pinned_by": "Fäst av {author}",
         "disabled": "Kommentarer är inaktiverade av den som laddat upp.",
-        "loading": "Laddar kommentarer...",
+        "loading": "Laddar kommentarer…",
         "user_disabled": "Kommentarer är inaktiverade i inställningarna."
     },
     "search": {
@@ -221,6 +249,11 @@
         "copied": "Kopierad!",
         "local_storage": "Det här kräver localStorage, är cookies aktiverat?",
         "login_note": "Logga in med ett konto som skapats på denna instans.",
-        "register_note": "Registrera ett konto för den här Piped-instansen. Då kan du synkronisera dina prenumerationer och spellistor med ditt konto, så att de lagras på serversidan. Du kan använda alla funktioner utan konto, men alla data lagras i webbläsarens lokala cache. Se till att du INTE använder en e-postadress som användarnamn och välj ett säkert lösenord som du inte använder någon annanstans."
+        "register_note": "Registrera ett konto för den här Piped-instansen. Då kan du synkronisera dina prenumerationer och spellistor med ditt konto, så att de lagras på serversidan. Du kan använda alla funktioner utan konto, men alla data lagras i webbläsarens lokala cache. Se till att du INTE använder en e-postadress som användarnamn och välj ett säkert lösenord som du inte använder någon annanstans.",
+        "found_n_items": "Hittade {0} objekt",
+        "success": "Framgång",
+        "error": "Fel",
+        "skipped": "Hoppade över",
+        "selected_subscriptions": "Valda prenumerationer"
     }
 }
