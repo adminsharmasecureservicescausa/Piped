@@ -1,9 +1,6 @@
 name: Merge Weblate translations
 
-on:
-  pull_request:
-    types: [opened, reopened]
-
+on: workflow_dispatch
 jobs:
   merge:
     runs-on: ubuntu-latest
