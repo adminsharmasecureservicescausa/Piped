@@ -1,12 +1,6 @@
 name: Docker Multi-Architecture Build
 
-on:
-    push:
-        paths-ignore:
-            - "**.md"
-        branches:
-            - master
-
+on: workflow_dispatch
 jobs:
     build-docker-image:
         runs-on: ubuntu-latest
